@@ -60,7 +60,7 @@ This project builds a local placement knowledge system:
 - **Intent-aware agent workflow** built with LangGraph.
 - **Local LLM inference** through Ollama (configured for `llama3.2:latest`).
 - **FastAPI backend** with query, document, indexing, profile, and analytics routes.
-- **Two UI options in the repository**: a Streamlit frontend (`frontend.py`) and a React/Vite UI (`ui/`).
+- **React + Vite frontend** in `ui/`, with pages and reusable components for chat, browsing, analytics, and profile workflows.
 
 ---
 
@@ -85,7 +85,7 @@ flowchart TB
     end
 
     subgraph QUERY["2. ONLINE QUERY — answer a student's question"]
-        USER["Student question"] --> UI["Streamlit / React UI"]
+        USER["Student question"] --> UI["React + Vite UI"]
         UI --> API["FastAPI"]
         API --> CACHE{"Query cache hit?"}
         CACHE -->|Yes| CACHED["Return cached result"]
@@ -1297,17 +1297,13 @@ The retrieved evidence is included in the prompt so that the response can be gro
 
 ## Frontend and Backend
 
-The repository contains a FastAPI backend and two frontend implementations:
+The repository contains a FastAPI backend and a React + Vite frontend in `ui/`. The frontend provides chat, browsing, analytics, and profile workflows.
 
-- **Streamlit:** `frontend.py`, runnable directly from the repository root.
-- **React + Vite:** the `ui/` directory, with pages and reusable components for chat, browsing, analytics, and profile workflows.
-
-The frontend communicates with the backend API. The backend initializes storage, retrieval, the LangGraph agent, caches, and background indexing services during application startup.
+The React frontend communicates with the backend through REST APIs. The backend initializes storage, retrieval, the LangGraph agent, caches, and background indexing services during application startup.
 
 ```mermaid
 flowchart TB
-    subgraph CLIENTS["1. USER INTERFACES"]
-        ST["Streamlit UI<br/>frontend.py"]
+    subgraph CLIENTS["1. USER INTERFACE"]
         REACT["React + Vite UI<br/>ui/"]
     end
 
@@ -1354,7 +1350,6 @@ flowchart TB
 | Vector database | ChromaDB | Vector storage and similarity search |
 | Relational database | SQLite / SQLAlchemy | Structured metadata and checkpoint storage |
 | Document parsing | PyMuPDF, python-docx | PDF and DOCX extraction |
-| Streamlit frontend | Streamlit | Python-based UI |
 | React frontend | React, Vite, Tailwind CSS | Web UI |
 | Configuration | YAML / Pydantic | Application settings and data validation |
 
@@ -1368,7 +1363,6 @@ The main repository layout is:
 job_description_agent/
 ├── config.yaml
 ├── main.py
-├── frontend.py
 ├── requirements.txt
 ├── setup.sh
 ├── setup.bat
@@ -1566,14 +1560,6 @@ The backend uses the host and port from `config.yaml`. With the default configur
 
 - API base: `http://localhost:8000`
 - Interactive API docs: `http://localhost:8000/docs`
-
-### Run the Streamlit frontend
-
-Open another terminal from the repository root:
-
-```bash
-streamlit run frontend.py
-```
 
 ### Run the React frontend
 
