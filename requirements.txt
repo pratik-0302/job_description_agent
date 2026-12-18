@@ -7,8 +7,8 @@ langchain-core
 langchain-ollama
 fastapi
 uvicorn[standard]
-streamlit
 pydantic
 pyyaml
 sqlalchemy
 watchdog
+
